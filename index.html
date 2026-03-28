@@ -3,411 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Juan Esteban Tobón Díaz — Ingeniería de Sistemas</title>
+  <title>Juan Esteban Tobón Díaz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
   <style>
-    /* ─── Reset & variables ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:    #0D1B2A;
-      --blue:    #1A56DB;
-      --sky:     #3B82F6;
-      --ice:     #DBEAFE;
-      --white:   #F8FAFF;
-      --mid:     #94A3B8;
-      --text:    #1E2D3D;
+      --red:     #C0272D;
+      --red2:    #961E23;
+      --red-bg:  #FDF1F1;
+      --navy:    #1A1A1A;
+      --dark:    #2C2C2C;
+      --mid:     #666666;
+      --light:   #999999;
+      --border:  #E4E4E0;
+      --ice:     #EDEDED;
+      --white:   #F8F8F6;
       --card:    #ffffff;
-      --border:  #E2EAF4;
-      --shadow:  0 4px 24px rgba(26,86,219,.10);
+      --shadow:  0 4px 28px rgba(0,0,0,.07);
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'DM Sans', sans-serif;
       background: var(--white);
-      color: var(--text);
+      color: var(--dark);
       overflow-x: hidden;
     }
-
-    /* ─── Noise grain overlay ─── */
     body::before {
       content: '';
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity: 0.45;
     }
 
-    /* ─── Navigation ─── */
+    /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      height: 64px;
-      background: rgba(248,250,255,.85);
-      backdrop-filter: blur(12px);
+      padding: 0 clamp(1.5rem, 5vw, 4rem); height: 62px;
+      background: rgba(248,248,246,.9);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-
     .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800; font-size: 1.1rem;
-      color: var(--navy);
-      letter-spacing: -0.02em;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+      color: var(--navy); letter-spacing: .04em;
     }
-    .nav-logo span { color: var(--blue); }
-
+    .nav-logo span { color: var(--red); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
-      font-size: .85rem; font-weight: 500;
-      color: var(--mid); text-decoration: none;
-      transition: color .2s;
+      font-size: .82rem; font-weight: 500; color: var(--light);
+      text-decoration: none; transition: color .2s;
     }
-    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover { color: var(--navy); }
 
-    /* ─── Hero ─── */
+    /* HERO */
     #hero {
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center;
       padding: 7rem clamp(1.5rem, 8vw, 8rem) 4rem;
       position: relative; overflow: hidden;
     }
-
-    /* animated grid background */
     #hero::after {
       content: '';
       position: absolute; inset: 0; z-index: -1;
       background-image:
         linear-gradient(var(--border) 1px, transparent 1px),
         linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, black 30%, transparent 100%);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 65% 45%, black 20%, transparent 100%);
+      opacity: .5;
     }
-
-    /* glowing blob */
     .blob {
-      position: absolute; border-radius: 50%; filter: blur(80px);
+      position: absolute; border-radius: 50%; filter: blur(90px);
       z-index: -1; pointer-events: none;
     }
     .blob-1 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(59,130,246,.18) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      animation: float 8s ease-in-out infinite;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(192,39,45,.1) 0%, transparent 70%);
+      top: -80px; right: -60px;
+      animation: float 9s ease-in-out infinite;
     }
     .blob-2 {
       width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(26,86,219,.12) 0%, transparent 70%);
-      bottom: 50px; left: 10%;
-      animation: float 11s ease-in-out infinite reverse;
+      background: radial-gradient(circle, rgba(150,30,35,.07) 0%, transparent 70%);
+      bottom: 60px; left: 8%;
+      animation: float 12s ease-in-out infinite reverse;
     }
-
     @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50%       { transform: translateY(-30px) scale(1.04); }
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-28px) scale(1.03); }
     }
 
     .hero-eyebrow {
-      font-size: .8rem; font-weight: 500; letter-spacing: .16em;
-      color: var(--blue); text-transform: uppercase;
-      margin-bottom: 1rem;
+      font-size: .75rem; font-weight: 500; letter-spacing: .2em;
+      color: var(--red); text-transform: uppercase; margin-bottom: 1.2rem;
       opacity: 0; animation: fadeUp .6s .1s ease forwards;
     }
-
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(3rem, 7vw, 6rem);
-      font-weight: 800; line-height: 1.0;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -0.03em;
       color: var(--navy);
       opacity: 0; animation: fadeUp .7s .2s ease forwards;
     }
-    h1 .accent { color: var(--blue); }
-
+    h1 .accent { color: var(--red); }
     .hero-sub {
       max-width: 580px;
-      font-size: clamp(.95rem, 1.5vw, 1.1rem);
-      line-height: 1.7; color: #4B6280;
+      font-size: clamp(.9rem, 1.4vw, 1.05rem);
+      line-height: 1.8; color: var(--mid);
       margin: 1.5rem 0 2.5rem;
       opacity: 0; animation: fadeUp .7s .35s ease forwards;
     }
-
     .hero-cta {
-      display: flex; flex-wrap: wrap; gap: 1rem;
+      display: flex; flex-wrap: wrap; gap: .75rem;
       opacity: 0; animation: fadeUp .7s .5s ease forwards;
     }
-
     .btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .75rem 1.6rem;
-      border-radius: 8px; font-weight: 500; font-size: .9rem;
-      text-decoration: none; transition: all .2s;
-      cursor: pointer; border: none;
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .7rem 1.5rem; border-radius: 8px;
+      font-weight: 500; font-size: .85rem;
+      text-decoration: none; transition: all .2s; border: none; cursor: pointer;
     }
-    .btn-primary {
-      background: var(--blue); color: #fff;
-      box-shadow: 0 4px 14px rgba(26,86,219,.35);
-    }
-    .btn-primary:hover {
-      background: #1347C4;
-      box-shadow: 0 6px 20px rgba(26,86,219,.45);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      background: transparent; color: var(--navy);
-      border: 1.5px solid var(--border);
-    }
-    .btn-ghost:hover {
-      border-color: var(--sky); color: var(--blue);
-      transform: translateY(-1px);
-    }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(192,39,45,.3); }
+    .btn-primary:hover { background: var(--red2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(192,39,45,.4); }
+    .btn-ghost { background: transparent; color: var(--dark); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
 
     .hero-stats {
-      display: flex; flex-wrap: wrap; gap: 2.5rem;
-      margin-top: 4rem;
+      display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3.5rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
       opacity: 0; animation: fadeUp .7s .65s ease forwards;
     }
     .stat-item strong {
-      display: block;
-      font-family: 'Syne', sans-serif;
-      font-size: 1.8rem; font-weight: 800;
-      color: var(--navy);
+      display: block; font-family: 'Syne', sans-serif;
+      font-size: 1.7rem; font-weight: 800; color: var(--navy);
     }
-    .stat-item span { font-size: .82rem; color: var(--mid); }
+    .stat-item span { font-size: .78rem; color: var(--light); letter-spacing: .04em; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ─── Sections common ─── */
-    section {
-      padding: 6rem clamp(1.5rem, 8vw, 8rem);
-    }
-
+    /* SECTIONS */
+    section { padding: 6rem clamp(1.5rem, 8vw, 8rem); }
     .section-label {
-      font-size: .75rem; font-weight: 600; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--blue);
-      margin-bottom: .75rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--red); margin-bottom: .7rem;
     }
-
     h2 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
       font-weight: 800; letter-spacing: -0.025em;
-      color: var(--navy); line-height: 1.15;
-      margin-bottom: 3rem;
+      color: var(--navy); line-height: 1.18; margin-bottom: 3rem;
     }
-    h2 em { color: var(--blue); font-style: normal; }
+    h2 em { color: var(--red); font-style: normal; }
 
-    /* ─── Skills ─── */
+    /* SKILLS */
     #skills { background: var(--navy); }
-    #skills h2 { color: var(--white); }
-    #skills .section-label { color: var(--sky); }
+    #skills h2 { color: #F8F8F6; }
+    #skills .section-label { color: #E07070; }
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
     }
-
     .skill-card {
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 16px; padding: 1.75rem;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px; padding: 1.6rem;
       transition: all .25s;
     }
     .skill-card:hover {
-      background: rgba(59,130,246,.12);
-      border-color: rgba(59,130,246,.35);
+      background: rgba(192,39,45,.1);
+      border-color: rgba(192,39,45,.3);
       transform: translateY(-3px);
     }
-
     .skill-card-icon {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--sky));
+      width: 36px; height: 36px;
+      margin-bottom: .9rem;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; margin-bottom: 1rem;
     }
-
+    .skill-card-icon img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; }
+    .skill-card-icon svg { width: 100%; height: 100%; }
     .skill-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem; font-weight: 700;
-      color: var(--white); margin-bottom: .6rem;
+      font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700;
+      color: #F8F8F6; margin-bottom: .55rem;
     }
-
-    .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .tag {
-      font-size: .75rem; padding: .25rem .65rem;
-      border-radius: 20px;
-      background: rgba(59,130,246,.15);
-      color: #93C5FD;
-      border: 1px solid rgba(59,130,246,.25);
+      font-size: .72rem; padding: .22rem .6rem; border-radius: 20px;
+      background: rgba(192,39,45,.12); color: #E08080;
+      border: 1px solid rgba(192,39,45,.22);
     }
 
-    /* ─── Educacion ─── */
-    #educacion { background: var(--white); }
+    /* stack icons row inside card */
+    .stack-icons { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .6rem; align-items: center; }
+    .stack-icons img { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); opacity: .8; }
 
+    /* EDUCACION */
+    #educacion { background: var(--white); }
     .timeline { position: relative; padding-left: 2rem; }
     .timeline::before {
-      content: ''; position: absolute;
-      left: 6px; top: 8px; bottom: 8px;
-      width: 2px; background: linear-gradient(to bottom, var(--blue), var(--ice));
-      border-radius: 2px;
+      content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(to bottom, var(--red), var(--ice)); border-radius: 2px;
     }
-
     .timeline-item {
-      position: relative; margin-bottom: 2.5rem;
-      opacity: 0; transform: translateX(-12px);
+      position: relative; margin-bottom: 2.2rem;
+      opacity: 0; transform: translateX(-10px);
       transition: opacity .5s, transform .5s;
     }
     .timeline-item.visible { opacity: 1; transform: translateX(0); }
-
     .timeline-dot {
-      position: absolute; left: -2rem; top: 6px;
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--blue);
-      border: 3px solid var(--white);
-      box-shadow: 0 0 0 3px var(--ice);
+      position: absolute; left: -2rem; top: 8px;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--red); border: 3px solid var(--white); box-shadow: 0 0 0 3px var(--ice);
     }
-
     .timeline-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: box-shadow .2s;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+      box-shadow: var(--shadow); transition: box-shadow .2s;
     }
-    .timeline-card:hover {
-      box-shadow: 0 8px 32px rgba(26,86,219,.14);
-    }
-
+    .timeline-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); }
     .timeline-year {
-      font-size: .75rem; font-weight: 600; letter-spacing: .1em;
-      color: var(--blue); text-transform: uppercase;
-      margin-bottom: .3rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      color: var(--red); text-transform: uppercase; margin-bottom: .3rem;
     }
     .timeline-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem; font-weight: 700;
+      font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700;
       color: var(--navy); margin-bottom: .2rem;
     }
-    .timeline-card p { font-size: .88rem; color: var(--mid); }
+    .timeline-card p { font-size: .86rem; color: var(--mid); line-height: 1.6; }
 
-    /* ─── Certificaciones ─── */
-    #certs { background: #F0F6FF; }
-
+    /* CERTS */
+    #certs { background: var(--red-bg); }
     .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem;
     }
-
     .cert-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem;
-      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+      display: flex; gap: .9rem; align-items: flex-start;
       box-shadow: var(--shadow);
-      transition: transform .2s, box-shadow .2s;
-      opacity: 0; transform: translateY(14px);
+      opacity: 0; transform: translateY(12px);
       transition: opacity .5s, transform .5s, box-shadow .2s;
     }
     .cert-card.visible { opacity: 1; transform: translateY(0); }
-    .cert-card:hover { box-shadow: 0 8px 32px rgba(26,86,219,.14); }
-
+    .cert-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); }
     .cert-logo {
-      width: 46px; height: 46px; border-radius: 10px;
-      background: var(--ice);
+      width: 40px; height: 40px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; flex-shrink: 0;
     }
-
+    .cert-logo img { width: 100%; height: 100%; object-fit: contain; }
     .cert-info h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem; font-weight: 700;
+      font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700;
       color: var(--navy); margin-bottom: .2rem;
     }
-    .cert-info p { font-size: .8rem; color: var(--mid); }
-    .cert-date {
-      font-size: .72rem; font-weight: 600;
-      color: var(--blue); margin-top: .3rem;
-    }
+    .cert-info p { font-size: .78rem; color: var(--mid); }
+    .cert-date { font-size: .7rem; font-weight: 600; color: var(--red); margin-top: .3rem; }
 
-    /* ─── Contacto ─── */
+    /* CONTACTO */
     #contacto { background: var(--navy); overflow: hidden; position: relative; }
     #contacto::after {
       content: '';
       position: absolute; bottom: -200px; right: -200px;
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,.15) 0%, transparent 65%);
+      width: 550px; height: 550px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,39,45,.12) 0%, transparent 65%);
       pointer-events: none;
     }
-
-    #contacto h2 { color: var(--white); }
-    #contacto .section-label { color: var(--sky); }
+    #contacto h2 { color: #F8F8F6; }
+    #contacto .section-label { color: #E07070; }
 
     .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1.25rem; max-width: 640px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; max-width: 720px;
     }
-
     .contact-card {
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 14px; padding: 1.4rem;
-      display: flex; align-items: center; gap: 1rem;
-      text-decoration: none; color: inherit;
-      transition: all .2s;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px; padding: 1.3rem;
+      display: flex; align-items: center; gap: .9rem;
+      text-decoration: none; color: inherit; transition: all .2s;
     }
     .contact-card:hover {
-      background: rgba(59,130,246,.15);
-      border-color: rgba(59,130,246,.4);
+      background: rgba(192,39,45,.12);
+      border-color: rgba(192,39,45,.3);
       transform: translateY(-2px);
     }
-
     .contact-icon {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--sky));
+      width: 36px; height: 36px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
     }
-
+    .contact-icon svg { width: 22px; height: 22px; fill: rgba(255,255,255,.7); transition: fill .2s; }
+    .contact-card:hover .contact-icon svg { fill: #E07070; }
     .contact-info strong {
-      display: block; font-size: .85rem; font-weight: 600;
-      color: var(--white); margin-bottom: .15rem;
+      display: block; font-size: .82rem; font-weight: 600;
+      color: #F8F8F6; margin-bottom: .1rem;
     }
-    .contact-info span { font-size: .78rem; color: rgba(255,255,255,.45); }
+    .contact-info span { font-size: .74rem; color: rgba(255,255,255,.38); }
 
-    /* ─── Footer ─── */
+    /* FOOTER */
     footer {
-      text-align: center; padding: 2rem;
-      font-size: .8rem; color: rgba(255,255,255,.25);
-      background: var(--navy);
-      border-top: 1px solid rgba(255,255,255,.07);
+      text-align: center; padding: 1.8rem; font-size: .77rem;
+      color: rgba(255,255,255,.2); background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.06);
     }
 
-    /* ─── Scroll animations ─── */
-    .reveal {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ─── Responsive ─── */
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .contact-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 1.5rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
+<!-- NAV -->
 <nav>
   <div class="nav-logo">JETD<span>.</span></div>
   <ul class="nav-links">
@@ -418,123 +338,123 @@
   </ul>
 </nav>
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <section id="hero">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
 
-  <p class="hero-eyebrow">📍 Tuluá, Valle del Cauca — Colombia</p>
+  <p class="hero-eyebrow">Tuluá, Valle del Cauca — Colombia</p>
   <h1>Juan Esteban<br><span class="accent">Tobón Díaz</span></h1>
   <p class="hero-sub">
-    Estudiante de <strong>Ingeniería de Sistemas</strong> en la UCEVA (8° semestre).
-    Apasionado por el desarrollo backend con Spring Boot, sistemas Linux, APIs REST y la nube con AWS.
-    Construyo soluciones que combinan lógica sólida con interfaces limpias.
+    Estudiante de <strong>Ingeniería de Sistemas</strong> en la UCEVA, cursando 8° semestre.
+    Me interesa entender cómo funcionan los sistemas por dentro: el backend, la infraestructura,
+    los servicios en la nube. Sigo aprendiendo cada día y me tomo en serio cada proyecto que hago.
   </p>
-
   <div class="hero-cta">
     <a class="btn btn-primary" href="https://github.com/TOBON2109" target="_blank">
-      <!-- github icon -->
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      Ver GitHub
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
     </a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/juan-esteban-tobon-66b498294/" target="_blank">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       LinkedIn
     </a>
-    <a class="btn btn-ghost" href="mailto:juanestobondiaz@gmail.com">
-      ✉ Contactar
-    </a>
+    <a class="btn btn-ghost" href="mailto:juanestobondiaz@gmail.com">Escribeme</a>
   </div>
 
   <div class="hero-stats">
-    <div class="stat-item">
-      <strong>8°</strong>
-      <span>Semestre UCEVA</span>
-    </div>
-    <div class="stat-item">
-      <strong>3</strong>
-      <span>Certificaciones</span>
-    </div>
-    <div class="stat-item">
-      <strong>6+</strong>
-      <span>Tecnologías dominadas</span>
-    </div>
-    <div class="stat-item">
-      <strong>2021</strong>
-      <span>Inicio universitario</span>
-    </div>
+    <div class="stat-item"><strong>8°</strong><span>Semestre en UCEVA</span></div>
+    <div class="stat-item"><strong>3</strong><span>Certificaciones</span></div>
+    <div class="stat-item"><strong>6+</strong><span>Tecnologías</span></div>
   </div>
 </section>
 
-<!-- ── SKILLS ── -->
+<!-- SKILLS -->
 <section id="skills">
-  <p class="section-label reveal">Stack Tecnológico</p>
-  <h2 class="reveal">Lo que <em>construyo</em> y<br>con qué lo construyo</h2>
+  <p class="section-label reveal">Stack tecnológico</p>
+  <h2 class="reveal">Con qué trabajo<br>y qué me gusta <em>construir</em></h2>
 
   <div class="skills-grid">
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">⚙️</div>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" title="Spring Boot">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" title="Java">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python">
+      </div>
       <h3>Backend</h3>
       <div class="skill-tags">
-        <span class="tag">Spring Boot</span>
-        <span class="tag">Java</span>
-        <span class="tag">Python</span>
-        <span class="tag">REST APIs</span>
-        <span class="tag">CRUD</span>
+        <span class="tag">Spring Boot</span><span class="tag">Java</span>
+        <span class="tag">Python</span><span class="tag">REST APIs</span>
       </div>
     </div>
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🌐</div>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" title="HTML5">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" title="CSS3">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" title="Bootstrap">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" title="JavaScript">
+      </div>
       <h3>Frontend</h3>
       <div class="skill-tags">
-        <span class="tag">HTML5</span>
-        <span class="tag">CSS3</span>
-        <span class="tag">Bootstrap</span>
-        <span class="tag">JavaScript</span>
+        <span class="tag">HTML5</span><span class="tag">CSS3</span>
+        <span class="tag">Bootstrap</span><span class="tag">JavaScript</span>
       </div>
     </div>
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🗄️</div>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" title="MySQL">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" title="SQL">
+      </div>
       <h3>Bases de datos</h3>
       <div class="skill-tags">
-        <span class="tag">SQL</span>
-        <span class="tag">MySQL</span>
+        <span class="tag">SQL</span><span class="tag">MySQL</span>
       </div>
     </div>
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🐧</div>
-      <h3>DevOps & Sistemas</h3>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" title="Linux">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" title="Bash">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" title="AWS">
+      </div>
+      <h3>Sistemas y Nube</h3>
       <div class="skill-tags">
-        <span class="tag">Linux</span>
-        <span class="tag">Bash Scripting</span>
-        <span class="tag">AWS Cloud</span>
-        <span class="tag">Redes</span>
+        <span class="tag">Linux</span><span class="tag">Bash</span>
+        <span class="tag">AWS</span><span class="tag">Redes</span>
       </div>
     </div>
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">📐</div>
-      <h3>Ingeniería & Simulación</h3>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" title="MATLAB">
+      </div>
+      <h3>Simulación</h3>
       <div class="skill-tags">
-        <span class="tag">MATLAB</span>
-        <span class="tag">Simulink</span>
+        <span class="tag">MATLAB</span><span class="tag">Simulink</span>
       </div>
     </div>
+
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🤝</div>
-      <h3>Habilidades blandas</h3>
+      <div class="stack-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" title="Git">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" title="GitHub">
+      </div>
+      <h3>Control de versiones</h3>
       <div class="skill-tags">
-        <span class="tag">Trabajo en equipo</span>
-        <span class="tag">Aprendizaje autónomo</span>
-        <span class="tag">Proactividad</span>
+        <span class="tag">Git</span><span class="tag">GitHub</span>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- ── EDUCACIÓN ── -->
+<!-- EDUCACION -->
 <section id="educacion">
-  <p class="section-label reveal">Formación académica</p>
-  <h2 class="reveal">Mi camino en la <em>academia</em></h2>
+  <p class="section-label reveal">De dónde vengo</p>
+  <h2 class="reveal">Estudios y <em>formación</em></h2>
 
   <div class="timeline">
     <div class="timeline-item">
@@ -542,7 +462,7 @@
       <div class="timeline-card">
         <div class="timeline-year">2022 – Presente</div>
         <h3>Ingeniería de Sistemas</h3>
-        <p>Universidad Central del Valle del Cauca (UCEVA) · Tuluá · Actualmente en 8° semestre</p>
+        <p>Universidad Central del Valle del Cauca (UCEVA) · Tuluá · 8° semestre en curso</p>
       </div>
     </div>
     <div class="timeline-item">
@@ -550,20 +470,22 @@
       <div class="timeline-card">
         <div class="timeline-year">2015 – 2021</div>
         <h3>Bachillerato Técnico</h3>
-        <p>Institución Educativa La María Antonia Ruiz · Especialidad en Manejo Ambiental · Graduado 2021</p>
+        <p>Institución Educativa La María Antonia Ruiz · Tuluá · Especialidad en Manejo Ambiental</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── CERTIFICACIONES ── -->
+<!-- CERTIFICACIONES -->
 <section id="certs">
-  <p class="section-label reveal">Formación continua</p>
-  <h2 class="reveal"><em>Certificaciones</em> obtenidas</h2>
+  <p class="section-label reveal">Cursos y logros</p>
+  <h2 class="reveal">Lo que he <em>aprendido</em> por mi cuenta</h2>
 
   <div class="certs-grid">
     <div class="cert-card">
-      <div class="cert-logo">🔢</div>
+      <div class="cert-logo">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt="MATLAB">
+      </div>
       <div class="cert-info">
         <h3>MATLAB Onramp</h3>
         <p>MathWorks Training Services</p>
@@ -571,7 +493,9 @@
       </div>
     </div>
     <div class="cert-card">
-      <div class="cert-logo">⚡</div>
+      <div class="cert-logo">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt="Simulink">
+      </div>
       <div class="cert-info">
         <h3>Simulink Onramp</h3>
         <p>MathWorks Training Services</p>
@@ -579,7 +503,9 @@
       </div>
     </div>
     <div class="cert-card">
-      <div class="cert-logo">🐧</div>
+      <div class="cert-logo">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux">
+      </div>
       <div class="cert-info">
         <h3>Linux Essentials</h3>
         <p>Cisco Networking Academy / NDG</p>
@@ -589,75 +515,84 @@
   </div>
 </section>
 
-<!-- ── CONTACTO ── -->
+<!-- CONTACTO -->
 <section id="contacto">
-  <p class="section-label reveal">¿Hablamos?</p>
-  <h2 class="reveal">Ponte en <em>contacto</em></h2>
+  <p class="section-label reveal">Hablemos</p>
+  <h2 class="reveal">¿Tienes algo en mente?<br><em>Escríbeme</em></h2>
 
   <div class="contact-grid">
-    <a class="contact-card" href="mailto:juanestobondiaz@gmail.com">
-      <div class="contact-icon">✉️</div>
+
+    <!-- Email: abre el cliente de correo -->
+    <a class="contact-card" href="mailto:juanestobondiaz@gmail.com" target="_blank">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
       <div class="contact-info">
         <strong>Email</strong>
         <span>juanestobondiaz@gmail.com</span>
       </div>
     </a>
+
+    <!-- Teléfono -->
     <a class="contact-card" href="tel:+573188392658">
-      <div class="contact-icon">📞</div>
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.47 11.47 0 00.57 3.58 1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+      </div>
       <div class="contact-info">
         <strong>Teléfono</strong>
         <span>+57 318 839 2658</span>
       </div>
     </a>
+
+    <!-- LinkedIn -->
     <a class="contact-card" href="https://www.linkedin.com/in/juan-esteban-tobon-66b498294/" target="_blank">
-      <div class="contact-icon">💼</div>
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </div>
       <div class="contact-info">
         <strong>LinkedIn</strong>
         <span>juan-esteban-tobon</span>
       </div>
     </a>
+
+    <!-- GitHub -->
     <a class="contact-card" href="https://github.com/TOBON2109" target="_blank">
-      <div class="contact-icon">🐙</div>
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </div>
       <div class="contact-info">
         <strong>GitHub</strong>
         <span>TOBON2109</span>
       </div>
     </a>
+
+    <!-- Instagram -->
+    <a class="contact-card" href="https://www.instagram.com/juanestobondiaz/" target="_blank">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <div class="contact-info">
+        <strong>Instagram</strong>
+        <span>@juanestobondiaz</span>
+      </div>
+    </a>
+
   </div>
 </section>
 
 <footer>
-  © 2026 Juan Esteban Tobón Díaz · Construido con HTML, CSS &amp; JS · Tuluá, Colombia
+  © 2026 Juan Esteban Tobón Díaz · Tuluá, Colombia
 </footer>
 
 <script>
-  // Intersection Observer para reveal animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(el => {
-      if (el.isIntersecting) {
-        el.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.12 });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
 
-  document.querySelectorAll('.reveal, .timeline-item, .cert-card').forEach(el => {
-    observer.observe(el);
-  });
-
-  // Stagger cert cards
-  document.querySelectorAll('.cert-card').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 0.1}s`;
-  });
-
-  // Stagger skill cards
-  document.querySelectorAll('.skill-card').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 0.08}s`;
-  });
-
-  // Stagger timeline
-  document.querySelectorAll('.timeline-item').forEach((item, i) => {
-    item.style.transitionDelay = `${i * 0.15}s`;
-  });
+  document.querySelectorAll('.reveal, .timeline-item, .cert-card').forEach(el => observer.observe(el));
+  document.querySelectorAll('.cert-card').forEach((c,i) => c.style.transitionDelay = `${i*.1}s`);
+  document.querySelectorAll('.skill-card').forEach((c,i) => c.style.transitionDelay = `${i*.07}s`);
+  document.querySelectorAll('.timeline-item').forEach((c,i) => c.style.transitionDelay = `${i*.15}s`);
 </script>
 </body>
 </html>
